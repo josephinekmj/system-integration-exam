@@ -15,6 +15,7 @@ public class AIMock
             requestBody = requestBody,
             responseBody = new
             {
+                type = "output_text",
                 message = "This is a mock response",
                 handledAt = DateTime.Now,
                 status = "success"
@@ -33,6 +34,7 @@ public class AIMock
             requestBody = requestBody,
             responseBody = new
             {
+                type = "output_text",
                 message = "This is a mock error response",
                 handledAt = DateTime.Now,
                 status = "error"
@@ -65,6 +67,7 @@ public class AIMock
             requestBody = requestBody,
             responseBody = new
             {
+                type = "no_tokens",
                 handledAt = DateTime.Now,
                 status = "No tokens available"
             }
