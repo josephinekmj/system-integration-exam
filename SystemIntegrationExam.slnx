@@ -1,6 +1,10 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/AIHelpDesk.Api/AIHelpDesk.Api.csproj" />
+    <Project Path="src/AIHelpDesk.Contracts/AIHelpDesk.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AIHelpDesk.Tests/AIHelpDesk.Tests.csproj" />
   </Folder>
   <Project Path="AIMock.Api/AIMock.Api.csproj" />
 </Solution>
