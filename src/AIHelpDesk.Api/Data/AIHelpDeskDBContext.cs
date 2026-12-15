@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace Data.DBContext;
+namespace Data.AIHelpDeskDBContext;
 
 public class AIHelpDeskDBContext : DbContext
 {
