@@ -2,4 +2,5 @@
   <Folder Name="/src/">
     <Project Path="src/AIHelpDesk.Api/AIHelpDesk.Api.csproj" />
   </Folder>
+  <Project Path="AIMock.Api/AIMock.Api.csproj" />
 </Solution>
