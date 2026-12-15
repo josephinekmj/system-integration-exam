@@ -16,4 +16,8 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\AIHelpDesk.Contracts\AIHelpDesk.Contracts.csproj" />
+  </ItemGroup>
+
 </Project>
