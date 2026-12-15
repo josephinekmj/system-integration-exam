@@ -3,4 +3,5 @@
     <Project Path="src/AIHelpDesk.Api/AIHelpDesk.Api.csproj" />
     <Project Path="src/AIHelpDesk.Contracts/AIHelpDesk.Contracts.csproj" />
   </Folder>
+  <Project Path="AIMock.Api/AIMock.Api.csproj" />
 </Solution>
