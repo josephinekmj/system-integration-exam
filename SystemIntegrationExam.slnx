@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/SystemIntegrationExam.Api/SystemIntegrationExam.Api.csproj" />
+    <Project Path="src/AIHelpDesk.Api/AIHelpDesk.Api.csproj" />
+    <Project Path="src/AIHelpDesk.Contracts/AIHelpDesk.Contracts.csproj" />
   </Folder>
 </Solution>
