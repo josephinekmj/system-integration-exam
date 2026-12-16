@@ -52,6 +52,9 @@ namespace AIHelpDesk.Api.Migrations
                     b.Property<int?>("FailureReason")
                         .HasColumnType("int");
 
+                    b.Property<string>("MessageId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
