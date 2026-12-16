@@ -17,7 +17,8 @@ public class AIMock
             responseBody = new
             {
                 type = "output_text",
-                classification = "Open",
+                classification = "Technical",
+                confidence = 0.9,
                 message = "Draft example",
                 status = "success"
             }
