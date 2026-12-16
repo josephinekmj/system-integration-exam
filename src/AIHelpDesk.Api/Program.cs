@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using OpenTelemetry.Logs;
 using OpenTelemetry.Resources;
 using System.Text.Json.Serialization;
+using EasyNetQ;
+using AIHelpDesk.Api.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,7 +24,9 @@ builder.Services.AddControllers()
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AIHelpDeskDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
+builder.Services.AddEasyNetQ(builder.Configuration.GetConnectionString("RabbitMq")
+    ?? throw new InvalidOperationException("Missing ConnectionStrings:RabbitMq"));
+builder.Services.AddHostedService<AiJobCompletedConsumer>();
 
 var app = builder.Build();
 

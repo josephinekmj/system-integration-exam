@@ -17,6 +17,11 @@ services:
       timeout: 5s
       retries: 15
       start_period: 30s
+  rabbitmq:
+      image: rabbitmq:3-management
+      ports:
+        - "127.0.0.1:5672:5672"
+        - "127.0.0.1:15672:15672"
 volumes:
   sqlserver-data:
   

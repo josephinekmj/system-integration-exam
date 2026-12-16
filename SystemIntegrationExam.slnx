@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/AIHelpDesk.Api/AIHelpDesk.Api.csproj" />
     <Project Path="src/AIHelpDesk.Contracts/AIHelpDesk.Contracts.csproj" />
+    <Project Path="src/AIHelpDesk.Worker/AIHelpDesk.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/AIHelpDesk.Tests/AIHelpDesk.Tests.csproj" />

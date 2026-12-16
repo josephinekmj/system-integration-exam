@@ -5,6 +5,8 @@ using AIHelpDesk.Contracts.Tickets;
 using Data.AIHelpDeskDBContext;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using AIHelpDesk.Contracts.Messages;
+using EasyNetQ;
 
 namespace AIHelpDesk.Api.Controllers;
 
@@ -14,11 +16,12 @@ public class AIHelpDeskController : ControllerBase
 {
     private readonly AIHelpDeskDBContext _db;
     private readonly ILogger<AIHelpDeskController> _logger;
-
-    public AIHelpDeskController(AIHelpDeskDBContext db, ILogger<AIHelpDeskController> logger)
+    private readonly IBus _bus;
+    public AIHelpDeskController(AIHelpDeskDBContext db, ILogger<AIHelpDeskController> logger, IBus bus)
     {
         _db = db;
         _logger = logger;
+        _bus = bus;
     }
 
     [HttpPost]
@@ -46,7 +49,22 @@ public class AIHelpDeskController : ControllerBase
         _db.AiJobs.Add(job);
         await _db.SaveChangesAsync(ct);
 
-        // TODO (RabbitMQ): publish AiJobRequested here, so the worker can process the job.
+        try
+        {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(TimeSpan.FromSeconds(2));
+
+            await _bus.PubSub.PublishAsync(
+                new AiJobRequested(job.Id, ticket.Id, ticket.UserId, ticket.Message, job.CreatedAt),
+                timeout.Token);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Could not queue AI job {JobId}, sending it to manual handling", job.Id);
+            job.Status = AiJobStatus.ManualHandling;
+            job.ErrorReason = "Queue unavailable";
+            await _db.SaveChangesAsync(CancellationToken.None);
+        }
 
         _logger.LogInformation(
             "Ticket {TicketId} created with AI job {JobId} in {ElapsedMs} ms",
