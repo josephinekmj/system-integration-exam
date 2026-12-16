@@ -4,7 +4,7 @@ namespace Data.AIMock;
 
 public class AIMock
 {
-    public async Task<string> createMockSuccessResponseString(string id, string userId, DateTime createdAt, string requestBody)
+    public async Task<string> createMockSuccessResponseString(Guid id, string userId, DateTime createdAt, string message)
     {
         var response = new
         {
@@ -12,20 +12,22 @@ public class AIMock
             userId = userId,
             messageid = "message" + Guid.NewGuid(),
             createdAt = createdAt,
-            requestBody = requestBody,
-            handledAt = DateTime.Now,
+            requestBody = message,
+            completedAt = DateTime.Now,
             responseBody = new
             {
-                type = "output_text",
-                classification = "Open",
-                message = "Draft example",
-                status = "success"
+                id = Guid.NewGuid(),
+                ticketId = Guid.NewGuid(),
+                messageId = "message"+Guid.NewGuid(),                
+                classification = "Queued",
+                draftReply = "Draft example",
+                status = "ReadyForReview"
             }
         };
         return await Task.FromResult(JsonSerializer.Serialize(response));
     }
 
-    public async Task<string> createMockErrorResponseString(string id, string userId, DateTime createdAt, string requestBody)
+    public async Task<string> createMockErrorResponseString(Guid id, string userId, DateTime createdAt, string message)
     {
         var response = new
         {
@@ -33,20 +35,21 @@ public class AIMock
             userId = userId,
             messageid = "message" + Guid.NewGuid(),
             createdAt = createdAt,
-            requestBody = requestBody,
-            handledAt = DateTime.Now,
+            requestBody = message,
+            completedAt = DateTime.Now,
             responseBody = new
             {
-                type = "error_text",
-                classification = "Pending",
-                message = "There was a error",
-                status = "error"
+                id = Guid.NewGuid(),
+                ticketId = Guid.NewGuid(),
+                messageId = "message"+Guid.NewGuid(),                
+                classification = "Error",
+                status = "ManualHandling"
             }
         };
         return await Task.FromResult(JsonSerializer.Serialize(response));
     }
 
-    public async Task<string> createEmptyMockResponse(string id, string userId, DateTime createdAt, string requestBody)
+    public async Task<string> createEmptyMockResponse(Guid id, string userId, DateTime createdAt, string message)
     {
         var response = new
         {
@@ -54,7 +57,7 @@ public class AIMock
             userId = userId,
             messageid = "message" + Guid.NewGuid(),
             createdAt = createdAt,
-            requestBody = requestBody,
+            requestBody = message,
             responseBody = new { }
         };
         return await Task.FromResult(JsonSerializer.Serialize(response));
