@@ -35,8 +35,10 @@ public class AiJobCompletedConsumer(
         }
 
         job.Status = message.Status;
-        job.Classification = message.Classification;
+        job.Category = message.Category;
+        job.Confidence = message.Confidence;
         job.DraftReply = message.DraftReply;
+        job.FailureReason = message.FailureReason;
         job.ErrorReason = message.ErrorReason;
         job.CompletedAt = message.CompletedAt;
         job.Attempts++;

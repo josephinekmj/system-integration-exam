@@ -55,7 +55,7 @@ public class AIHelpDeskController : ControllerBase
             timeout.CancelAfter(TimeSpan.FromSeconds(2));
 
             await _bus.PubSub.PublishAsync(
-                new AiJobRequested(job.Id, ticket.Id, ticket.UserId, ticket.Message, job.CreatedAt),
+                new AiJobRequested(job.Id, ticket.Id, ticket.UserId, ticket.Message, job.CreatedAt, job.CreatedAt.AddMinutes(2)),
                 timeout.Token);
         }
         catch (Exception ex)
@@ -94,6 +94,6 @@ public class AIHelpDeskController : ControllerBase
 
         return Ok(new TicketStatusResponse(
             ticket.Id, job.Id, ticket.Message, job.Status,
-            job.Classification, job.DraftReply, job.ErrorReason));
+            job.Category, job.Confidence, job.DraftReply, job.FailureReason, job.ErrorReason));
     }
 }

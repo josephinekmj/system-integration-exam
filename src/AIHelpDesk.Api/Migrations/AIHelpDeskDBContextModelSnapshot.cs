@@ -31,11 +31,14 @@ namespace AIHelpDesk.Api.Migrations
                     b.Property<int>("Attempts")
                         .HasColumnType("int");
 
-                    b.Property<string>("Classification")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("Category")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<double?>("Confidence")
+                        .HasColumnType("float");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -45,6 +48,9 @@ namespace AIHelpDesk.Api.Migrations
 
                     b.Property<string>("ErrorReason")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("FailureReason")
+                        .HasColumnType("int");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
