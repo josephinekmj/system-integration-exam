@@ -1,3 +1,5 @@
+using AIHelpDesk.Contracts.Enums;
+
 namespace AIHelpDesk.Contracts.Tickets;
 
 public record TicketStatusResponse(
@@ -5,6 +7,8 @@ public record TicketStatusResponse(
     Guid JobId,
     string Message,
     AiJobStatus Status,
-    string? Classification,
+    TicketCategories? Category,
+    double? Confidence,
     string? DraftReply,
+    FailureReason? FailureReason,
     string? ErrorReason);
