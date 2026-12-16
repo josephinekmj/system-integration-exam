@@ -10,7 +10,6 @@ public class AIMock
         {
             id = id,
             userId = userId,
-            messageid = "message" + Guid.NewGuid(),
             createdAt = createdAt,
             requestBody = message,
             completedAt = DateTime.Now,
@@ -33,7 +32,6 @@ public class AIMock
         {
             id = id,
             userId = userId,
-            messageid = "message" + Guid.NewGuid(),
             createdAt = createdAt,
             requestBody = message,
             completedAt = DateTime.Now,
@@ -55,7 +53,6 @@ public class AIMock
         {
             id = id,
             userId = userId,
-            messageid = "message" + Guid.NewGuid(),
             createdAt = createdAt,
             requestBody = message,
             responseBody = new { }
