@@ -67,7 +67,7 @@ public class AiJobWorker(IBus bus, IHttpClientFactory httpClientFactory, ILogger
             request.JobId, request.TicketId, AiJobStatus.ReadyForReview,
             category,
             body.GetProperty("confidence").GetDouble(),
-            body.GetProperty("message").GetString(),
+            body.GetProperty("draftReply").GetString(),
             null, null, DateTime.UtcNow);
     }
 

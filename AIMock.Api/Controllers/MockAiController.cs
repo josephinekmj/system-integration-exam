@@ -10,7 +10,7 @@ public class AIMockController : ControllerBase
     private AIMock aiMock = new AIMock();
     [HttpGet]
     [Route("AIMock/Success")]
-    public async Task<string> GetAnswerSuccess(string id, string userId, DateTime createdAt, string requestBody)
+    public async Task<string> GetAnswerSuccess(Guid id, string userId, DateTime createdAt, string requestBody)
     {
         var response = aiMock.createMockSuccessResponseString(id, userId, createdAt, requestBody);
 
@@ -19,7 +19,7 @@ public class AIMockController : ControllerBase
 
     [HttpGet]
     [Route("AIMock/Error")]
-    public async Task<string> GetAnswerError(string id, string userId, DateTime createdAt, string requestBody)
+    public async Task<string> GetAnswerError(Guid id, string userId, DateTime createdAt, string requestBody)
     {
         var response = aiMock.createMockErrorResponseString(id, userId, createdAt, requestBody);
 
@@ -28,7 +28,7 @@ public class AIMockController : ControllerBase
 
     [HttpGet]
     [Route("AIMock/Empty")]
-    public async Task<string> GetAnswerEmpty(string id, string userId, DateTime createdAt, string requestBody)
+    public async Task<string> GetAnswerEmpty(Guid id, string userId, DateTime createdAt, string requestBody)
     {
         var response = aiMock.createEmptyMockResponse(id, userId, createdAt, requestBody);
 

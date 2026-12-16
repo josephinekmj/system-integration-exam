@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using AIHelpDesk.Contracts;
 using AIHelpDesk.Contracts.Enums;
 
@@ -7,6 +8,7 @@ public class AiJob
 {
     public Guid Id { get; set; }
     public Guid TicketId { get; set; }
+    public string? MessageId { get; set; }
     public SupportTicket? Ticket { get; set; }
 
     public AiJobStatus Status { get; set; } = AiJobStatus.Queued;
