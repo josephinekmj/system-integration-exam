@@ -49,31 +49,31 @@ public class AiJobWorker(IBus bus, IHttpClientFactory httpClientFactory, ILogger
     }
 
     private Task HandleSync(AiJobRequested request, CancellationToken ct)
-{
-    logger.LogInformation("Processing AI job {JobId} for ticket {TicketId}", request.JobId, request.TicketId);
-
-    AiJobCompleted result;
-    if (DateTime.UtcNow > request.Deadline)
     {
-        result = Failed(request, FailureReason.SlowHang, "Deadline passed before the job was processed");
-    }
-    else
-    {
-        try
-        {
-            result = CallAiSync(request, ct);
-        }
-        catch (Exception ex) when (!ct.IsCancellationRequested)
-        {
-            result = Failed(request, ToFailureReason(ex), ex.Message);
-        }
-    }
+        logger.LogInformation("Processing AI job {JobId} for ticket {TicketId}", request.JobId, request.TicketId);
 
-    logger.LogInformation("AI job {JobId} finished with status {Status} {FailureReason}",
-        request.JobId, result.Status, result.FailureReason);
+        AiJobCompleted result;
+        if (DateTime.UtcNow > request.Deadline)
+        {
+            result = Failed(request, FailureReason.SlowHang, "Deadline passed before the job was processed");
+        }
+        else
+        {
+            try
+            {
+                result = CallAiSync(request, ct);
+            }
+            catch (Exception ex) when (!ct.IsCancellationRequested)
+            {
+                result = Failed(request, ToFailureReason(ex), ex.Message);
+            }
+        }
 
-    return bus.PubSub.PublishAsync(result, ct);
-}
+        logger.LogInformation("AI job {JobId} finished with status {Status} {FailureReason}",
+            request.JobId, result.Status, result.FailureReason);
+
+        return bus.PubSub.PublishAsync(result, ct);
+    }
 
     private async Task<AiJobCompleted> CallAiAsync(AiJobRequested request, CancellationToken ct)
     {
@@ -104,34 +104,34 @@ public class AiJobWorker(IBus bus, IHttpClientFactory httpClientFactory, ILogger
             null, null, DateTime.UtcNow);
     }
 
-     private AiJobCompleted CallAiSync(AiJobRequested request, CancellationToken ct)
-{
-    var client = httpClientFactory.CreateClient("AIMock");
-    var url = "AIMock/AIMock/Success"
-        + $"?id={request.JobId}"
-        + $"&userId={Uri.EscapeDataString(request.UserId)}"
-        + $"&createdAt={request.RequestedAt:O}"
-        + $"&requestBody={Uri.EscapeDataString(request.Message)}";
-
-    var json = client.GetStringAsync(url, ct).GetAwaiter().GetResult();
-
-    // TODO (#9 Make validation): validate the AI answer before it is accepted.
-    using var document = JsonDocument.Parse(json);
-    var body = document.RootElement.GetProperty("responseBody");
-
-    var categoryText = body.GetProperty("classification").GetString();
-    if (!Enum.TryParse<TicketCategories>(categoryText, ignoreCase: true, out var category))
+    private AiJobCompleted CallAiSync(AiJobRequested request, CancellationToken ct)
     {
-        return Failed(request, FailureReason.WrongSchema, $"Unknown category '{categoryText}'");
-    }
+        var client = httpClientFactory.CreateClient("AIMock");
+        var url = "AIMock/AIMock/Success"
+            + $"?id={request.JobId}"
+            + $"&userId={Uri.EscapeDataString(request.UserId)}"
+            + $"&createdAt={request.RequestedAt:O}"
+            + $"&requestBody={Uri.EscapeDataString(request.Message)}";
 
-    return new AiJobCompleted(
-        request.JobId, request.TicketId, AiJobStatus.ReadyForReview,
-        category,
-        body.GetProperty("confidence").GetDouble(),
-        body.GetProperty("draftReply").GetString(),
-        null, null, DateTime.UtcNow);
-}
+        var json = client.GetStringAsync(url, ct).GetAwaiter().GetResult();
+
+        // TODO (#9 Make validation): validate the AI answer before it is accepted.
+        using var document = JsonDocument.Parse(json);
+        var body = document.RootElement.GetProperty("responseBody");
+
+        var categoryText = body.GetProperty("classification").GetString();
+        if (!Enum.TryParse<TicketCategory>(categoryText, ignoreCase: true, out var category))
+        {
+            return Failed(request, FailureReason.WrongSchema, $"Unknown category '{categoryText}'");
+        }
+
+        return new AiJobCompleted(
+            request.JobId, request.TicketId, AiJobStatus.ReadyForReview,
+            category,
+            body.GetProperty("confidence").GetDouble(),
+            body.GetProperty("draftReply").GetString(),
+            null, null, DateTime.UtcNow);
+    }
     private static AiJobCompleted Failed(AiJobRequested request, FailureReason reason, string error) =>
         new(request.JobId, request.TicketId, AiJobStatus.ManualHandling,
             null, null, null, reason, error, DateTime.UtcNow);

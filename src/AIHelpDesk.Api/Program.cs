@@ -1,4 +1,4 @@
-using Data.AIHelpDeskDBContext;
+using AIHelpDesk.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using OpenTelemetry.Logs;
 using OpenTelemetry.Resources;
