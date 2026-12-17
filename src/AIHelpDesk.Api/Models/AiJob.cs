@@ -14,7 +14,7 @@ public class AiJob
     public AiJobStatus Status { get; set; } = AiJobStatus.Queued;
     public int Attempts { get; set; }
 
-    public TicketCategories? Category { get; set; }
+    public TicketCategory? Category { get; set; }
     public double? Confidence { get; set; }
     public string? DraftReply { get; set; }
 

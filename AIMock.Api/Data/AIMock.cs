@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Data.AIMock;
+namespace AIMock.Api.Data;
 
 public class AIMock
 {
@@ -17,7 +17,7 @@ public class AIMock
             {
                 id = Guid.NewGuid(),
                 ticketId = Guid.NewGuid(),
-                messageId = "message"+Guid.NewGuid(),
+                messageId = "message" + Guid.NewGuid(),
                 classification = "Technical",
                 confidence = 0.9,
                 draftReply = "Draft example",
@@ -40,7 +40,7 @@ public class AIMock
             {
                 id = Guid.NewGuid(),
                 ticketId = Guid.NewGuid(),
-                messageId = "message"+Guid.NewGuid(),                
+                messageId = "message" + Guid.NewGuid(),
                 classification = "Error",
                 status = "ManualHandling"
             }

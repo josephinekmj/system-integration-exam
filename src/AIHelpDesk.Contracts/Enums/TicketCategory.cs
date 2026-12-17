@@ -1,11 +1,11 @@
 using System.Text.Json.Serialization;
 namespace AIHelpDesk.Contracts.Enums;
 
-[JsonConverter(typeof(JsonStringEnumConverter<TicketCategories>))]
-public enum TicketCategories
+[JsonConverter(typeof(JsonStringEnumConverter<TicketCategory>))]
+public enum TicketCategory
 {
     Billing,
     Payment,
-    HumanRessources,
+    HumanResources,
     Technical
 }
