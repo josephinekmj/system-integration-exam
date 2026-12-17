@@ -1,6 +1,6 @@
-using AIHelpDesk.Contracts;
+using AIHelpDesk.Contracts.Enums;
 using AIHelpDesk.Contracts.Messages;
-using Data.AIHelpDeskDBContext;
+using AIHelpDesk.Api.Data;
 using EasyNetQ;
 
 namespace AIHelpDesk.Api.Messaging;
@@ -41,7 +41,7 @@ public class AiJobCompletedConsumer(
         job.FailureReason = message.FailureReason;
         job.ErrorReason = message.ErrorReason;
         job.CompletedAt = message.CompletedAt;
-        job.Attempts++;
+        job.AttemptCount++;
 
         await db.SaveChangesAsync(ct);
 

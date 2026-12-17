@@ -1,6 +1,5 @@
-using System.Diagnostics.CodeAnalysis;
-using AIHelpDesk.Contracts;
 using AIHelpDesk.Contracts.Enums;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AIHelpDesk.Api.Models;
 
@@ -12,7 +11,9 @@ public class AiJob
     public SupportTicket? Ticket { get; set; }
 
     public AiJobStatus Status { get; set; } = AiJobStatus.Queued;
-    public int Attempts { get; set; }
+    [Column("Attempts")]
+    public int AttemptCount { get; set; }
+    public DateTime? NextAttemptAt { get; set; }
 
     public TicketCategory? Category { get; set; }
     public double? Confidence { get; set; }

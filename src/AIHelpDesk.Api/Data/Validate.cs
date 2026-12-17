@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using AIHelpDesk.Api.Models;
-using AIHelpDesk.Contracts;
+using AIHelpDesk.Contracts.Enums;
 
 namespace Data.Validation;
 

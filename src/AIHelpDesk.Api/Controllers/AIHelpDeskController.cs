@@ -1,12 +1,12 @@
 using System.Diagnostics;
 using AIHelpDesk.Api.Models;
-using AIHelpDesk.Contracts;
+using AIHelpDesk.Api.Processing;
+using AIHelpDesk.Contracts.Enums;
+using AIHelpDesk.Contracts.Messages;
 using AIHelpDesk.Contracts.Tickets;
-using Data.AIHelpDeskDBContext;
+using AIHelpDesk.Api.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using AIHelpDesk.Contracts.Messages;
-using EasyNetQ;
 
 namespace AIHelpDesk.Api.Controllers;
 
@@ -16,12 +16,13 @@ public class AIHelpDeskController : ControllerBase
 {
     private readonly AIHelpDeskDBContext _db;
     private readonly ILogger<AIHelpDeskController> _logger;
-    private readonly IBus _bus;
-    public AIHelpDeskController(AIHelpDeskDBContext db, ILogger<AIHelpDeskController> logger, IBus bus)
+    private readonly IAiJobPublisher _publisher;
+
+    public AIHelpDeskController(AIHelpDeskDBContext db, ILogger<AIHelpDeskController> logger, IAiJobPublisher publisher)
     {
         _db = db;
         _logger = logger;
-        _bus = bus;
+        _publisher = publisher;
     }
 
     [HttpPost]
@@ -54,7 +55,7 @@ public class AIHelpDeskController : ControllerBase
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
             timeout.CancelAfter(TimeSpan.FromSeconds(2));
 
-            await _bus.PubSub.PublishAsync(
+            await _publisher.PublishAsync(
                 new AiJobRequested(job.Id, ticket.Id, ticket.UserId, ticket.Message, job.CreatedAt, job.CreatedAt.AddMinutes(2)),
                 timeout.Token);
         }
@@ -94,6 +95,6 @@ public class AIHelpDeskController : ControllerBase
 
         return Ok(new TicketStatusResponse(
             ticket.Id, job.Id, ticket.Message, job.Status,
-            job.Category, job.Confidence, job.DraftReply, job.FailureReason, job.ErrorReason));
+            job.Category, job.Confidence, job.DraftReply, job.FailureReason, job.ErrorReason, job.AttemptCount));
     }
 }

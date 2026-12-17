@@ -1,4 +1,5 @@
-using Data.AIHelpDeskDBContext;
+using AIHelpDesk.Api.Data;
+using AIHelpDesk.Api.Processing;
 using Microsoft.EntityFrameworkCore;
 using OpenTelemetry.Logs;
 using OpenTelemetry.Resources;
@@ -27,6 +28,7 @@ builder.Services.AddDbContext<AIHelpDeskDBContext>(options =>
 builder.Services.AddEasyNetQ(builder.Configuration.GetConnectionString("RabbitMq")
     ?? throw new InvalidOperationException("Missing ConnectionStrings:RabbitMq"));
 builder.Services.AddHostedService<AiJobCompletedConsumer>();
+builder.Services.AddAiProcessing(builder.Configuration);
 
 var app = builder.Build();
 
