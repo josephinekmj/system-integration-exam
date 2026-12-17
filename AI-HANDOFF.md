@@ -6,13 +6,18 @@ status document, not an automatically loaded agent configuration.
 ## Scope and Git Context
 
 - Repository: `josephinekmj/system-integration-exam`.
-- Working branch: `setup-tests-issue-8`, not `main`.
-- Team integration baseline: `ae10dd7a8d9f9334362ce2bfbb77a4f8c7a2dda6`.
+- Code branch: `setup-tests-issue-8`, not `main`.
+- Separate handoff branch: `josephine`, based on code commit `4db36b4`.
+  The handoff update on this branch changes documentation only; the original
+  handoff is also retained in the code branch's history.
+- Latest merged team baseline: `6fab1c0` from `origin/Test/merge-branch`.
 - All remote branch tips fetched during the preceding merge were ancestors of
   that baseline. This does not imply that future team commits are included.
 - The changes accompanying this document preserve the local API-hosted AI flow,
   incorporate the team code, repair namespace references, and complete the six
   assigned test tasks below.
+- The latest merge removed the unused Validation class and corrected the
+  incoming standalone worker's TicketCategories reference to TicketCategory.
 - Identify the commit containing this handoff with
   `git log -1 --format='%H %s' -- AI-HANDOFF.md`.
 - A local backup stash named `backup-before-team-merge-2026-12-17` was retained.
@@ -64,6 +69,11 @@ flow does not publish via EasyNetQ PubSub. Do not describe the two paths as one
 fully integrated or interchangeable transport. The 23 tests verify the
 API-hosted path, not an end-to-end run of the separate worker.
 
+The latest team merge adds ExecuteSync, HandleSync and CallAiSync helpers to
+the standalone worker. ExecuteAsync still uses HandleAsync; the sync helpers
+are not wired into the active POST flow. Their presence does not establish a
+working synchronous helpdesk endpoint or a measured sync/async comparison.
+
 The merged AI success response uses a root id matching the ticket ID and a
 responseBody containing classification (a known TicketCategory), confidence
 between 0 and 1, nonempty draftReply, and status ReadyForReview.
@@ -83,7 +93,7 @@ between 0 and 1, nonempty draftReply, and status ReadyForReview.
 
 ## Verification
 
-Last full local run before preparing this handoff:
+Last full local run after merging the code now at `4db36b4`:
 
 - 23 tests passed, zero failed, zero skipped.
 - The entire solution built successfully.
@@ -105,10 +115,12 @@ project path shown above. Docker must be running for the flow tests. Tests use
 a disposable RabbitMQ container, per-test SQLite files and an HTTP stub on a
 dynamic loopback port. They do not use a shared SQL Server or a real AI provider.
 
-The last full-run #26 observation was 32.5 ms to the ticket receipt and 70.9 ms
+An earlier full-run #26 observation was 32.5 ms to the ticket receipt and 70.9 ms
 to the observed final status, both measured from POST start. The latter includes
 the test-controlled hold and status polling. These are local observations, not
-an SLA or a benchmark. No synchronous helpdesk variant exists for comparison.
+an SLA or a benchmark. These timings predate the latest team merge; the tests
+passed again after that merge, but no new timing comparison was recorded.
+The new sync helpers have not been compared with the API-hosted flow.
 
 ## Known Limitations
 
@@ -137,3 +149,6 @@ SQL Server upgrade, external AI integration or GitHub issue closure is verified.
 If asked to close issues or prepare a review, use the task coverage and caveats
 above, and verify the current commit and test results first. GitHub CLI was not
 authenticated at the last issue check; public issue data was read without login.
+Remote publication must be verified separately: local commits and branches do
+not establish that a push succeeded. Push was blocked by repository write
+permissions when this handoff branch was prepared.
