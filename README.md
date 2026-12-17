@@ -115,6 +115,16 @@ Run only the flow tests with timing output:
 dotnet test tests/AIHelpDesk.Tests/AIHelpDesk.Tests.csproj --filter 'FullyQualifiedName~TicketFlowTests' --logger 'console;verbosity=detailed'
 ```
 
+The synchronous comparison suite runs the same API and RabbitMQ scenarios with void test
+methods. It is implemented by `SynchronousTicketApiTests` and
+`SynchronousTicketFlowTests`, and uses the same test setup, IDs and assertions as the async
+test methods. Run the API comparison cases and flow comparison cases separately:
+
+```bash
+dotnet test tests/AIHelpDesk.Tests/AIHelpDesk.Tests.csproj --filter 'FullyQualifiedName~SynchronousTicketApiTests'
+dotnet test tests/AIHelpDesk.Tests/AIHelpDesk.Tests.csproj --filter 'FullyQualifiedName~SynchronousTicketFlowTests'
+```
+
 ## Tildelte testopgaver
 
 | Issue | Dækning | Testklasse |
