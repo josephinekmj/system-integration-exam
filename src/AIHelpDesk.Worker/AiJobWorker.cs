@@ -58,7 +58,7 @@ public class AiJobWorker(IBus bus, IHttpClientFactory httpClientFactory, ILogger
         var body = document.RootElement.GetProperty("responseBody");
 
         var categoryText = body.GetProperty("classification").GetString();
-        if (!Enum.TryParse<TicketCategories>(categoryText, ignoreCase: true, out var category))
+        if (!Enum.TryParse<TicketCategory>(categoryText, ignoreCase: true, out var category))
         {
             return Failed(request, FailureReason.WrongSchema, $"Unknown category '{categoryText}'");
         }

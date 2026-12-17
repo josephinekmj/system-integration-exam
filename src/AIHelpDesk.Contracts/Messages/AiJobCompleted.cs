@@ -6,7 +6,7 @@ public record AiJobCompleted(
     Guid JobId,
     Guid TicketId,
     AiJobStatus Status,
-    TicketCategories? Category,
+    TicketCategory? Category,
     double? Confidence,
     string? DraftReply,
     FailureReason? FailureReason,

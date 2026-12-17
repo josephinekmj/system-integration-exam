@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using AIHelpDesk.Api.Models;
 
-namespace Data.AIHelpDeskDBContext;
+namespace AIHelpDesk.Api.Data;
 
 public class AIHelpDeskDBContext : DbContext
 {
@@ -12,5 +12,5 @@ public class AIHelpDeskDBContext : DbContext
 
     public DbSet<SupportTicket> Tickets => Set<SupportTicket>();
     public DbSet<AiJob> AiJobs => Set<AiJob>();
-    
+
 }
