@@ -1,4 +1,4 @@
-using Data.AIMock;
+using AIMock.Api.Data;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Controllers.MockAIController;
@@ -7,7 +7,7 @@ namespace Controllers.MockAIController;
 [Route("AIMock/")]
 public class AIMockController : ControllerBase
 {
-    private AIMock aiMock = new AIMock();
+    private MockAiResponder aiMock = new MockAiResponder();
     [HttpGet]
     [Route("AIMock/Success")]
     public async Task<string> GetAnswerSuccess(Guid id, string userId, DateTime createdAt, string requestBody)

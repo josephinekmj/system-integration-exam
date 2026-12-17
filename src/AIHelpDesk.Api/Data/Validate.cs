@@ -1,7 +1,5 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
-using AIHelpDesk.Api.Models;
-using AIHelpDesk.Contracts;
+using AIHelpDesk.Contracts.Enums;
 
 namespace Data.Validation;
 
@@ -15,7 +13,7 @@ public class Validation
         var body = root.GetProperty("responseBody");
         var status = body.GetProperty("status").GetString();
 
-        if(!IsValidEnum<AiJobStatus>(status))
+        if (!IsValidEnum<AiJobStatus>(status))
             return AiJobStatus.ManualHandling;
 
         return AiJobStatus.ReadyForReview;

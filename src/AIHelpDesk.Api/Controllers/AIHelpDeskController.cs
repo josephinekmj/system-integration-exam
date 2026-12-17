@@ -2,11 +2,12 @@ using System.Diagnostics;
 using AIHelpDesk.Api.Models;
 using AIHelpDesk.Contracts;
 using AIHelpDesk.Contracts.Tickets;
-using Data.AIHelpDeskDBContext;
+using AIHelpDesk.Api.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using AIHelpDesk.Contracts.Messages;
 using EasyNetQ;
+using AIHelpDesk.Contracts.Enums;
 
 namespace AIHelpDesk.Api.Controllers;
 

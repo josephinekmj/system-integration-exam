@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace AIMock.Api.Data;
 
-public class AIMock
+public class MockAiResponder
 {
     public async Task<string> createMockSuccessResponseString(Guid id, string userId, DateTime createdAt, string message)
     {
