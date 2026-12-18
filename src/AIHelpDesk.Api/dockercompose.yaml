@@ -18,10 +18,21 @@ services:
       retries: 15
       start_period: 30s
   rabbitmq:
-      image: rabbitmq:3-management
-      ports:
-        - "127.0.0.1:5672:5672"
-        - "127.0.0.1:15672:15672"
+    image: rabbitmq:4.1-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: helpdesk
+      RABBITMQ_DEFAULT_PASS: helpdesk-local
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 volumes:
   sqlserver-data:
+  rabbitmq-data:
   

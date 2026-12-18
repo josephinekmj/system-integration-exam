@@ -11,4 +11,5 @@ public record TicketStatusResponse(
     double? Confidence,
     string? DraftReply,
     FailureReason? FailureReason,
-    string? ErrorReason);
+    string? ErrorReason,
+    int AttemptCount = 0);
