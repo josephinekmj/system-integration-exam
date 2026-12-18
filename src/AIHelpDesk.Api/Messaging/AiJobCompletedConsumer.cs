@@ -1,7 +1,6 @@
 using AIHelpDesk.Contracts.Enums;
 using AIHelpDesk.Contracts.Messages;
 using AIHelpDesk.Api.Data;
-using AIHelpDesk.Contracts.Enums;
 using EasyNetQ;
 
 namespace AIHelpDesk.Api.Messaging;

@@ -7,9 +7,6 @@ using AIHelpDesk.Contracts.Tickets;
 using AIHelpDesk.Api.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using AIHelpDesk.Contracts.Messages;
-using EasyNetQ;
-using AIHelpDesk.Contracts.Enums;
 
 namespace AIHelpDesk.Api.Controllers;
 
