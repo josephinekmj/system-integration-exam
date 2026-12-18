@@ -82,6 +82,12 @@ public sealed class SynchronousTicketFlowTests(RabbitMqFixture rabbit, ITestOutp
         Run(flow => flow.ProcessJob_WithTimeout_StopsAtMaxAttemptsAndPreservesTicket());
     }
 
+      [Fact]
+    public void TenConcurrentTickets_EachReceivesItsOwnAiResult_Synchronous()
+    {
+        Run(flow => flow.TenConcurrentTickets_EachReceivesItsOwnAiResult());
+    }
+
     [Fact]
     public void ProcessJob_WithPersistentServerError_StopsAtMaxAttempts_Synchronous()
     {

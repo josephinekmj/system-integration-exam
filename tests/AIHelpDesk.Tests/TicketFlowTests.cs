@@ -67,6 +67,60 @@ public sealed class TicketFlowTests(RabbitMqFixture rabbit, ITestOutputHelper ou
         Assert.Null(completed.ErrorReason);
     }
 
+[Fact]
+public async Task TenConcurrentTickets_EachReceivesItsOwnAiResult()
+{
+    await using var host = new TicketFlowTestHost();
+    await host.StartAsync(rabbit.ConnectionString, (context, attempt) =>
+    {
+        var ticketId = context.Request.Query["id"].ToString();
+        var message = context.Request.Query["requestBody"].ToString();
+        var category = message.Contains("invoice") ? "Billing" : "Technical";
+
+        return context.Response.WriteAsJsonAsync(new
+        {
+            id = ticketId,
+            responseBody = new
+            {
+                classification = category,
+                confidence = 0.9,
+                draftReply = $"Draft for ticket {ticketId}",
+                status = "ReadyForReview"
+            }
+        }, context.RequestAborted);
+    });
+
+    var requests = Enumerable.Range(1, 10).Select(number => new CreateTicketRequest
+    {
+        UserId = $"concurrent-user-{number}",
+        Message = number % 2 == 0
+            ? $"User {number}: my invoice is wrong."
+            : $"User {number}: I cannot log in."
+    }).ToList();
+
+    var created = await Task.WhenAll(requests.Select(async request =>
+    {
+        using var response = await host.Client.PostAsJsonAsync("/api/tickets", request);
+        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
+        var ticket = (await response.Content.ReadFromJsonAsync<TicketCreatedResponse>(Json))!;
+        return (ticket, request);
+    }));
+
+    Assert.Equal(10, created.Select(item => item.ticket.TicketId).Distinct().Count());
+
+    foreach (var (ticket, request) in created)
+    {
+        var result = await host.WaitForStatusAsync(ticket.TicketId, AiJobStatus.ReadyForReview);
+
+        Assert.Equal(ticket.JobId, result.JobId);
+        Assert.Equal(request.Message, result.Message);
+        Assert.Equal($"Draft for ticket {ticket.TicketId}", result.DraftReply);
+        Assert.Equal(
+            request.Message.Contains("invoice") ? TicketCategory.Billing : TicketCategory.Technical,
+            result.Category);
+    }
+}
+
     [Fact]
     public async Task CreateTicket_PublishesToRabbitMq_AndWorkerReceivesSameTicket()
     {

@@ -109,6 +109,11 @@ Final status: 112,8 ms from POST (includes test-controlled hold).
 ✅ PASSED: ProcessJob_WithRateLimit_WaitsForRetryAfterThenSucceeds_Synchronous (1294.9582ms)
 ##
 
+✅ PASSED: TenConcurrentTickets_EachReceivesItsOwnAiResult_Synchronous (2532.8259ms)
+
+✅ PASSED: TenConcurrentTickets_EachReceivesItsOwnAiResult (2716.9716ms)
+## 
+
 [CreateTicket_WhenAiResponseIsPending_ReturnsTicketIdBeforeAiCompletes] Ticket receipt: 62,6 ms; AI response still held.
 Final status: 102,6 ms from POST (includes test-controlled hold).
 
