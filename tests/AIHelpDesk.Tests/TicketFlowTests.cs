@@ -87,6 +87,47 @@ public sealed class TicketFlowTests(RabbitMqFixture rabbit, ITestOutputHelper ou
         Assert.Equal(0u, await channel.MessageCountAsync(host.QueueName));
     }
 
+    [Fact]
+    public async Task TenConcurrentTicketsGetUniqueDrafts()
+    {
+        await using var host = new TicketFlowTestHost();
+        await host.StartAsync(rabbit.ConnectionString, async (context, _) =>
+        {
+            var id = context.Request.Query["id"].ToString();
+            await context.Response.WriteAsJsonAsync(new
+            {
+                id,
+                responseBody = new
+                {
+                    classification = "Technical",
+                    confidence = 0.9,
+                    draftReply = $"Draft for {id}",
+                    status = "ReadyForReview"
+                }
+            }, context.RequestAborted);
+        });
+
+        var tickets = await Task.WhenAll(Enumerable.Range(1, 10).Select(async number =>
+        {
+            using var response = await host.Client.PostAsJsonAsync("/api/tickets", new CreateTicketRequest
+            {
+                UserId = $"rabbit-user-{number}",
+                Message = $"Please help RabbitMQ user {number}."
+            }).WaitAsync(TimeSpan.FromSeconds(20));
+            Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
+            var ticket = await response.Content.ReadFromJsonAsync<TicketCreatedResponse>(Json);
+            Assert.NotNull(ticket);
+            return ticket;
+        }));
+
+        Assert.Equal(10, tickets.Select(ticket => ticket.TicketId).Distinct().Count());
+        foreach (var ticket in tickets)
+        {
+            var completed = await host.WaitForStatusAsync(ticket.TicketId, AiJobStatus.ReadyForReview);
+            Assert.Equal($"Draft for {ticket.TicketId}", completed.DraftReply);
+        }
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("not-json")]

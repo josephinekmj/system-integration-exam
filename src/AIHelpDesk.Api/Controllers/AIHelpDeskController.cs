@@ -77,6 +77,39 @@ public class AIHelpDeskController : ControllerBase
             new TicketCreatedResponse(ticket.Id, job.Id, job.Status));
     }
 
+    [HttpPost("direct")]
+    public async Task<IActionResult> CreateTicketDirect(
+        CreateTicketRequest request,
+        CancellationToken ct,
+        [FromServices] AiJobProcessor processor)
+    {
+        var ticket = new SupportTicket
+        {
+            Id = Guid.NewGuid(),
+            UserId = request.UserId,
+            Message = request.Message,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        var job = new AiJob
+        {
+            Id = Guid.NewGuid(),
+            TicketId = ticket.Id,
+            Status = AiJobStatus.Queued,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        _db.Tickets.Add(ticket);
+        _db.AiJobs.Add(job);
+        await _db.SaveChangesAsync(ct);
+
+        await processor.ProcessAsync(
+            new AiJobRequested(job.Id, ticket.Id, ticket.UserId, ticket.Message, job.CreatedAt, job.CreatedAt.AddMinutes(2)),
+            ct);
+
+        return Ok(new TicketCreatedResponse(ticket.Id, job.Id, job.Status));
+    }
+
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetTicket(Guid id, CancellationToken ct)
     {
